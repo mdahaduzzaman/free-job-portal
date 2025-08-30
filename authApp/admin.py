@@ -7,6 +7,7 @@ from authApp.models import (
     JobRequriter,
     JobPost,
     JobApplication,
+    JobFavourite,
 )
 
 admin.site.register(CustomUserModel)
@@ -14,3 +15,4 @@ admin.site.register(JobSeeker)
 admin.site.register(JobRequriter)
 admin.site.register(JobPost)
 admin.site.register(JobApplication)
+admin.site.register(JobFavourite)

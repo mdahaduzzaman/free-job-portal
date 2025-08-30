@@ -97,12 +97,23 @@ def logout_page(request):
 @login_required
 def dashboard(request):
     context = dict()
+    today = timezone.now().date()
     if request.user.user_type == "Job_Seeker":
-        try:
-            profile = request.user.jobseeker_profile
-        except JobSeeker.DoesNotExist:
-            profile = None
-        context["profile"] = profile
+        jobseeker = JobSeeker.objects.get(user=request.user)
+        context["jobseeker"] = jobseeker
+
+        jobs_applied = JobApplication.objects.filter(jobseeker=jobseeker).count()
+        context["jobs_applied"] = jobs_applied
+
+        total_favourite_jobs = JobFavourite.objects.filter(jobseeker=jobseeker).count()
+        context["total_favourite_jobs"] = total_favourite_jobs
+
+        todays_applied_jobs = JobApplication.objects.filter(jobseeker=jobseeker, applied_at__date=today).count()
+        context["todays_applied_jobs"] = todays_applied_jobs
+
+        # Get Job Application
+        job_applications = JobApplication.objects.filter(jobseeker=jobseeker)
+        context["job_applications"] = job_applications
     else:
         recruiter = JobRequriter.objects.get(user=request.user)
 
@@ -117,7 +128,6 @@ def dashboard(request):
         context["total_applications_received"] = applications_received
 
         # Get the applications received for the jobs posted by the recruiter
-        today = timezone.now().date()
         todays_received = JobApplication.objects.filter(
             jobpost__recruiter=recruiter, applied_at__date=today
         ).count()
@@ -138,11 +148,7 @@ def profile(request):
     recruiter = JobRequriter.objects.filter(user=user).first()
     jobseeker = JobSeeker.objects.filter(user=user).first()
 
-    context = {
-        "user": user,
-        "recruiter": recruiter,
-        "jobseeker": jobseeker
-    }
+    context = {"user": user, "recruiter": recruiter, "jobseeker": jobseeker}
     return render(request, "dashboard/profile.html", context)
 
 
@@ -246,6 +252,17 @@ def applied_job(request):
     return render(request, "dashboard/applied_job.html", context)
 
 
+@login_required
+def favourite_job(request):
+    user = request.user
+    jobseeker = JobSeeker.objects.get(user=user)
+
+    favourites = JobFavourite.objects.filter(jobseeker=jobseeker)
+
+    context = {"favourites": favourites}
+    return render(request, "dashboard/favourite_job.html", context)
+
+
 # Job Requriter
 def company_profile(request):
     return render(request, "dashboard/company_profile.html")
@@ -270,6 +287,54 @@ def job_detail(request, id):
     job = JobPost.objects.get(id=id)
     context = {"job": job}
     return render(request, "frontend/job-detail.html", context)
+
+
+@login_required
+def job_apply(request, id):
+    job = JobPost.objects.get(id=id)
+    user = request.user
+    jobseeker = JobSeeker.objects.get(user=user)
+
+    if request.method == "POST":
+        portfolio_website = request.POST.get("portfolio_website")
+        resume = request.FILES.get("resume")
+        cover_letter = request.POST.get("cover_letter")
+
+        # Check if the user has already applied for this job
+        if JobApplication.objects.filter(jobseeker=jobseeker, jobpost=job).exists():
+            messages.error(request, "You have already applied for this job.")
+            return redirect("job_detail", id=id)
+
+        # Create a new job application
+        JobApplication.objects.create(
+            jobseeker=jobseeker,
+            jobpost=job,
+            portfolio_website=portfolio_website,
+            resume=resume,
+            cover_letter=cover_letter,
+        )
+        messages.success(request, "You have successfully applied for the job.")
+        return redirect("applied_job")
+
+
+@login_required
+def job_favourite(request, id):
+    job = JobPost.objects.get(id=id)
+    user = request.user
+    jobseeker = JobSeeker.objects.get(user=user)
+
+    # Check if the user has already favourited this job
+    if JobFavourite.objects.filter(jobseeker=jobseeker, jobpost=job).exists():
+        messages.error(request, "You have already favourited this job.")
+        return redirect("job_detail", id=id)
+
+    # Create a new job favourite
+    JobFavourite.objects.create(
+        jobseeker=jobseeker,
+        jobpost=job,
+    )
+    messages.success(request, "You have successfully favourited the job.")
+    return redirect("favourite_job")    
 
 
 def contact(request):

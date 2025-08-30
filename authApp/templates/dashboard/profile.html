@@ -1,4 +1,6 @@
-{% extends 'dashboard/base.html' %} {% load static %} {% block content %}
+{% extends 'dashboard/base.html' %} 
+{% load static %} 
+{% block content %}
 
 <div class="container my-5">
   <div class="row">
@@ -23,12 +25,14 @@
 
         <div class="card-body">
           <h3 class="card-title fw-bold">{{ user.fullname }}</h3>
+          {% if jobseeker %}
           <p class="text-muted mb-1">
-            <i class="fa fa-briefcase me-2 text-primary"></i>Designer
+            <i class="fa fa-briefcase me-2 text-primary"></i>{{ jobseeker.designation }}
           </p>
           <p class="text-muted mb-1">
-            <i class="fa fa-home me-2 text-primary"></i>London, UK
+            <i class="fa fa-home me-2 text-primary"></i>{{ jobseeker.location }}
           </p>
+          {% endif %}
           <p class="text-muted mb-1">
             <i class="fa fa-envelope me-2 text-primary"></i> {{ user.email }}
           </p>

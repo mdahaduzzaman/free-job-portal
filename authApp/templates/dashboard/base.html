@@ -90,31 +90,21 @@
           </div>
           <div class="navbar-nav w-100">
             {% if request.user.user_type == "Job_Seeker" %}
-
-            <a href="{% url 'profile' %}" class="nav-item nav-link"
-              ><i class="fa fa-user me-2"></i>Profile</a
-            >
             <a href="{% url 'applied_job' %}" class="nav-item nav-link"
               ><i class="fa fa-briefcase me-2"></i>Applied Jobs</a
             >
-            <a href="{% url 'profile' %}" class="nav-item nav-link"
+            <a href="{% url 'favourite_job' %}" class="nav-item nav-link"
               ><i class="fas fa-seedling me-2"></i>Favourite Jobs</a
             >
-            <a href="{% url 'profile' %}" class="nav-item nav-link"
-              ><i class="fa fa-building me-2"></i>Prefered Company</a
-            >
-            <a href="{% url 'contact_us' %}" class="nav-item nav-link"
-              ><i class="fa fa-phone me-2"></i>Contact</a
-            >
-            <a href="{% url 'profile' %}" class="nav-item nav-link"
+            {% comment %} <a href="{% url 'profile' %}" class="nav-item nav-link"
               ><i class="fa fa-cog me-2"></i>Settings</a
-            >
+            > {% endcomment %}
 
             {% endif %} {% if request.user.user_type == "Job_Requriter" %}
 
-            <a href="{% url 'company_profile' %}" class="nav-item nav-link"
+            {% comment %} <a href="{% url 'company_profile' %}" class="nav-item nav-link"
               ><i class="fa fa-user me-2"></i>Company Profile</a
-            >
+            > {% endcomment %}
             <a href="{% url 'job_post' %}" class="nav-item nav-link"
               ><i class="fa fa-file me-2"></i>Post A Job</a
             >

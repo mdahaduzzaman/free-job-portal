@@ -3,7 +3,8 @@
 {% load static %}
 {% block content %}
 
-    <!-- Sale & Revenue Start -->
+    {% if request.user.user_type == "Job_Requriter" %}
+    <!-- Recruiter Analytics Start -->
     <div class="container-fluid pt-4 px-4">
         <div class="row g-4">
             <div class="col-sm-6 col-xl-3">
@@ -36,8 +37,9 @@
 
         </div>
     </div>
+    <!-- Recruiter Analytics End -->
 
-    <!-- Recent Sales Start -->
+    <!-- Job Applications Start -->
     <div class="container-fluid pt-4 px-4">
         <div class="bg-light text-center rounded p-4">
             <div class="d-flex align-items-center justify-content-between mb-4">
@@ -74,5 +76,84 @@
             </div>
         </div>
     </div>
-    <!-- Recent Sales End -->
+    <!-- Job Applications End -->
+    {% endif %}
+
+    {% if request.user.user_type == "Job_Seeker" %}
+    <!-- Recruiter Analytics Start -->
+    <div class="container-fluid pt-4 px-4">
+        <div class="row g-4">
+            <div class="col-sm-6 col-xl-3">
+                <div class="bg-light rounded d-flex align-items-center justify-content-between p-4">
+                    <i class="fa fa-chart-line fa-3x text-primary"></i>
+                    <div class="ms-3">
+                        <p class="mb-2">Jobs Applied</p>
+                        <h6 class="mb-0">{{ jobs_applied }}</h6>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-6 col-xl-3">
+                <div class="bg-light rounded d-flex align-items-center justify-content-between p-4">
+                    <i class="fa fa-chart-bar fa-3x text-primary"></i>
+                    <div class="ms-3">
+                        <p class="mb-2">Jobs Favourite</p>
+                        <h6 class="mb-0">{{ total_favourite_jobs }}</h6>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-6 col-xl-3">
+                <div class="bg-light rounded d-flex align-items-center justify-content-between p-4">
+                    <i class="fa fa-chart-area fa-3x text-primary"></i>
+                    <div class="ms-3">
+                        <p class="mb-2">Applications Today</p>
+                        <h6 class="mb-0">{{ todays_applied_jobs }}</h6>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <!-- Recruiter Analytics End -->
+
+     <!-- Job Applications Start -->
+    <div class="container-fluid pt-4 px-4">
+        <div class="bg-light text-center rounded p-4">
+            <div class="d-flex align-items-center justify-content-between mb-4">
+                <h6 class="mb-0">Recent Applied</h6>
+                <a href="">Show All</a>
+            </div>
+            <div class="table-responsive">
+                <table class="table text-start align-middle table-bordered table-hover mb-0">
+                    <thead>
+                        <tr class="text-dark">
+                            <th scope="col"><input class="form-check-input" type="checkbox"></th>
+                            <th scope="col">Date</th>
+                            <th scope="col">Name</th>
+                            <th scope="col">Expected Salary</th>
+                            <th scope="col">Designation</th>
+                            <th scope="col">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for application in job_applications %}
+                        <tr>
+                            <td><input class="form-check-input" type="checkbox"></td>
+                            <td>{{ application.applied_at|date:"d M Y" }}</td>
+                            <td>{{ application.jobseeker.user.fullname }}</td>
+                            <td>${{ application.jobpost.salary }}</td>
+                            <td>{{ application.jobpost.title }}</td>
+                            <td>
+                                <a class="btn btn-sm btn-primary" href="{% url 'job_detail' application.jobpost.id %}">Detail</a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <!-- Job Applications End -->
+    {% endif %}
+    
+
 {% endblock content %}

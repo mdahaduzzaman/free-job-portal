@@ -23,6 +23,9 @@ urlpatterns = [
     path("jobs/", jobs, name="jobs_list"),
     path("contact_us/", contact_us, name="contact_us"),
     path("applied_job/", applied_job, name="applied_job"),
+    path("favourite_job/", favourite_job, name="favourite_job"),
     path("company_profile/", company_profile, name="company_profile"),
     path("edit_company/", edit_company, name="edit_company"),
+    path("job-apply/<int:id>/", job_apply, name="job_apply"),
+    path("job-favourite/<int:id>/", job_favourite, name="job_favourite"),
 ]

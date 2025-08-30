@@ -66,17 +66,20 @@ class JobPost(models.Model):
 class JobApplication(models.Model):
     jobseeker = models.ForeignKey(JobSeeker, on_delete=models.CASCADE, related_name='applications')
     jobpost = models.ForeignKey(JobPost, on_delete=models.CASCADE, related_name='applications')
+    portfolio_website = models.URLField(max_length=200, null=True, blank=True)
+    resume = models.FileField(upload_to="resumes/", null=True, blank=True)
+    cover_letter = models.TextField(null=True, blank=True)
     applied_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
         return f"{self.jobseeker.user.username} applied for {self.jobpost.title}"
 
 
-# Favourite Jobs
-class Favourite(models.Model):
-    jobseekerprofile = models.ForeignKey(JobSeeker, on_delete=models.CASCADE, related_name='favourite_jobs')
+class JobFavourite(models.Model):
+    jobseeker = models.ForeignKey(JobSeeker, on_delete=models.CASCADE, related_name='favourites')
     jobpost = models.ForeignKey(JobPost, on_delete=models.CASCADE, related_name='favourited_by')
-    favourite = models.BooleanField(default=False)
+    favourited_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
-        return f"{self.jobseekerprofile.name} - {self.jobpost.title}"
+        return f"{self.jobseeker.user.username} favourited {self.jobpost.title}"
+
