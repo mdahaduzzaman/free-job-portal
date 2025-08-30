@@ -1,0 +1,205 @@
+{% extends 'dashboard/base.html' %} {% load static %} {% block content %}
+
+<div class="container my-5">
+  <div class="row">
+    <!-- Left Column -->
+    <div class="col-md-4">
+      <div class="card text-center shadow-sm">
+        {% if profile and profile.profile_picture %}
+        <img
+          src="{{ profile.profile_picture.url }}"
+          class="card-img-top rounded-circle mx-auto mt-3"
+          alt="Avatar"
+          style="width: 150px; height: 150px; object-fit: cover"
+        />
+        {% else %}
+        <img
+          src="{% static 'dashboard/img/profile.png' %}"
+          class="card-img-top rounded-circle mx-auto mt-3"
+          alt="Avatar"
+          style="width: 150px; height: 150px; object-fit: cover"
+        />
+        {% endif %}
+
+        <div class="card-body">
+          <h3 class="card-title fw-bold">{{ request.user.fullname }}</h3>
+          <p class="text-muted mb-1">
+            <i class="fa fa-briefcase me-2 text-primary"></i>Designer
+          </p>
+          <p class="text-muted mb-1">
+            <i class="fa fa-home me-2 text-primary"></i>London, UK
+          </p>
+          <p class="text-muted mb-1">
+            <i class="fa fa-envelope me-2 text-primary"></i>{{
+            request.user.email }}
+          </p>
+          <p class="text-muted mb-3">
+            <i class="fa fa-phone me-2 text-primary"></i>{{ request.user.phone
+            }}
+          </p>
+          <hr />
+
+          <h5 class="fw-bold text-primary">
+            <i class="fa fa-asterisk me-2"></i>Skills
+          </h5>
+
+          <p class="mb-1">Django</p>
+          <div class="progress mb-2">
+            <div
+              class="progress-bar bg-primary"
+              role="progressbar"
+              style="width: 90%"
+            >
+              90%
+            </div>
+          </div>
+
+          <p class="mb-1">Python</p>
+          <div class="progress mb-2">
+            <div
+              class="progress-bar bg-primary"
+              role="progressbar"
+              style="width: 80%"
+            >
+              80%
+            </div>
+          </div>
+
+          <p class="mb-1">JavaScript</p>
+          <div class="progress mb-2">
+            <div
+              class="progress-bar bg-primary"
+              role="progressbar"
+              style="width: 75%"
+            >
+              75%
+            </div>
+          </div>
+
+          <p class="mb-1">HTML, CSS</p>
+          <div class="progress mb-3">
+            <div
+              class="progress-bar bg-primary"
+              role="progressbar"
+              style="width: 70%"
+            >
+              70%
+            </div>
+          </div>
+
+          <h5 class="fw-bold text-primary">
+            <i class="fa fa-globe me-2"></i>Languages
+          </h5>
+          <p class="mb-1">English</p>
+          <div class="progress mb-2">
+            <div
+              class="progress-bar bg-primary"
+              role="progressbar"
+              style="width: 100%"
+            ></div>
+          </div>
+
+          <p class="mb-1">Bangladesh</p>
+          <div class="progress mb-2">
+            <div
+              class="progress-bar bg-primary"
+              role="progressbar"
+              style="width: 100%"
+            ></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Column -->
+    <div class="col-md-8">
+      <!-- Work Experience -->
+      <div class="card shadow-sm mb-4">
+        <div class="card-body">
+          <h4 class="card-title text-primary mb-4">
+            <i class="fa fa-suitcase me-2"></i>Work Experience
+          </h4>
+
+          <div class="mb-3">
+            <h5 class="fw-bold">Front End Developer / w3schools.com</h5>
+            <small class="text-muted"
+              ><i class="fa fa-calendar me-1"></i>Jan 2015 -
+              <span class="badge bg-primary">Current</span></small
+            >
+            <p class="mt-2">
+              Lorem ipsum dolor sit amet. Praesentium magnam consectetur vel in
+              deserunt aspernatur est reprehenderit sunt hic. Nulla tempora
+              soluta ea et odio, unde doloremque repellendus iure, iste.
+            </p>
+          </div>
+
+          <div class="mb-3">
+            <h5 class="fw-bold">Web Developer / something.com</h5>
+            <small class="text-muted"
+              ><i class="fa fa-calendar me-1"></i>Mar 2012 - Dec 2014</small
+            >
+            <p class="mt-2">
+              Consectetur adipisicing elit. Praesentium magnam consectetur vel
+              in deserunt aspernatur est reprehenderit sunt hic. Nulla tempora
+              soluta ea et odio, unde doloremque repellendus iure, iste.
+            </p>
+          </div>
+
+          <div class="mb-3">
+            <h5 class="fw-bold">Graphic Designer / designsomething.com</h5>
+            <small class="text-muted"
+              ><i class="fa fa-calendar me-1"></i>Jun 2010 - Mar 2012</small
+            >
+            <p class="mt-2">
+              Lorem ipsum dolor sit amet, consectetur adipisicing elit.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Education -->
+      <div class="card shadow-sm mb-4">
+        <div class="card-body">
+          <h4 class="card-title text-primary mb-4">
+            <i class="fa fa-certificate me-2"></i>Education
+          </h4>
+
+          <div class="mb-3">
+            <h5 class="fw-bold">W3Schools.com</h5>
+            <small class="text-muted"
+              ><i class="fa fa-calendar me-1"></i>Forever</small
+            >
+            <p class="mt-2">Web Development! All I need to know in one place</p>
+          </div>
+
+          <div class="mb-3">
+            <h5 class="fw-bold">London Business School</h5>
+            <small class="text-muted"
+              ><i class="fa fa-calendar me-1"></i>2013 - 2015</small
+            >
+            <p class="mt-2">Master Degree</p>
+          </div>
+
+          <div class="mb-3">
+            <h5 class="fw-bold">School of Coding</h5>
+            <small class="text-muted"
+              ><i class="fa fa-calendar me-1"></i>2010 - 2013</small
+            >
+            <p class="mt-2">Bachelor Degree</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Edit Profile Button -->
+      <div class="text-center mt-3">
+        <a
+          href="{% url 'edit_profile' %}"
+          class="btn btn-primary btn-lg rounded-pill"
+          >Edit Profile</a
+        >
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock content %}

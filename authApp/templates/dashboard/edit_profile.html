@@ -1,0 +1,152 @@
+{% extends 'dashboard/base.html' %} {% load static %} {% block content %}
+
+<div class="container my-5">
+  <div class="row justify-content-center">
+    <!-- Edit Profile Form -->
+    <div class="col-md-8">
+      <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">
+          <h5 class="mb-0">Edit Profile</h5>
+        </div>
+        <div class="card-body">
+          <form
+            method="POST"
+            action="{% url 'edit_profile' %}"
+            enctype="multipart/form-data"
+          >
+            {% csrf_token %}
+
+            <!-- Full Name -->
+            <div class="mb-3">
+              <label for="fullname" class="form-label">Full Name</label>
+              <input
+                type="text"
+                class="form-control"
+                id="fullname"
+                name="name"
+                value="{{ request.user.fullname }}"
+                required
+              />
+            </div>
+
+            <!-- Profile Picture -->
+            <div class="mb-3">
+              <label class="form-label">Existing Profile Picture</label>
+              <div class="mb-2">
+                <img
+                  src="{% static 'dashboard/img/profile.png' %}"
+                  alt="Avatar"
+                  class="img-thumbnail"
+                  style="width: 120px"
+                />
+              </div>
+              <label for="profile_picture" class="form-label"
+                >Upload New Profile Picture</label
+              >
+              <input
+                type="file"
+                class="form-control"
+                id="profile_picture"
+                name="profile_picture"
+              />
+            </div>
+
+            <!-- Email -->
+            <div class="mb-3">
+              <label for="email" class="form-label">Email</label>
+              <input
+                type="email"
+                class="form-control"
+                id="email"
+                name="email"
+                value="{{ request.user.email }}"
+                required
+              />
+            </div>
+
+            <!-- Phone -->
+            <div class="mb-3">
+              <label for="phone" class="form-label">Phone</label>
+              <input
+                type="text"
+                class="form-control"
+                id="phone"
+                name="phone"
+                value="{{ request.user.phone }}"
+              />
+            </div>
+
+            <!-- designation -->
+            <div class="mb-3">
+              <label for="designation" class="form-label">Designation</label>
+              <input
+                type="text"
+                class="form-control"
+                id="designation"
+                name="designation"
+                value="{{ request.user.designation }}"
+              />
+            </div>
+
+            <!-- education -->
+            <div class="mb-3">
+              <label for="education" class="form-label">Education</label>
+              <input
+                type="text"
+                class="form-control"
+                id="education"
+                name="education"
+                value="{{ request.user.education }}"
+              />
+            </div>
+
+            <!-- location -->
+            <div class="mb-3">
+              <label for="location" class="form-label">Location</label>
+              <input
+                type="text"
+                class="form-control"
+                id="location"
+                name="location"
+                value="{{ request.user.location }}"
+              />
+            </div>
+
+            <!-- skill -->
+            <div class="mb-3">
+              <label for="skill" class="form-label">Skill</label>
+              <input
+                type="text"
+                class="form-control"
+                id="skill"
+                name="skill"
+                value="{{ request.user.skill }}"
+              />
+            </div>
+
+            <!-- language -->
+            <div class="mb-3">
+              <label for="language" class="form-label">Language</label>
+              <input
+                type="text"
+                class="form-control"
+                id="language"
+                name="language"
+                value="{{ request.user.language }}"
+              />
+            </div>
+
+            <!-- Submit Button -->
+            <div class="d-grid">
+              <button type="submit" class="btn btn-primary btn-lg">
+                Save Changes
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock content %}

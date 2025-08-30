@@ -1,0 +1,76 @@
+{% extends 'dashboard/base.html' %}
+{% load static %}
+{% block content %}
+  <!-- Edit Modal -->
+  <div class="" id="editCompanyModal" tabindex="-1" aria-labelledby="editCompanyModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content rounded-3 shadow-lg">
+        <form method="POST" enctype="multipart/form-data">
+          {% csrf_token %}
+          <div class="modal-header bg-light">
+            <h5 class="modal-title fw-bold text-primary" id="editCompanyModalLabel">Edit Company Profile</h5>
+            <a href="{% url 'company_profile' %}" type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></a>
+          </div>
+
+          <div class="modal-body">
+            <div class="row g-4">
+              <!-- Company Name -->
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Company Name</label>
+                <input type="text" name="company_name" class="form-control shadow-sm border rounded-3" placeholder="Enter company name" value="{{ company.company_name }}" required />
+              </div>
+
+              <!-- Logo -->
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Logo</label>
+                <input type="file" name="logo" class="form-control shadow-sm border rounded-3" />
+              </div>
+
+              <!-- Description -->
+              <div class="col-md-12">
+                <label class="form-label fw-semibold">About Usc</label>
+                <textarea name="description" class="form-control shadow-sm border rounded-3" rows="3" placeholder="Enter company description">{{ company.description }}</textarea>
+              </div>
+
+              <!-- Location -->
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Location</label>
+                <input type="text" name="location" class="form-control shadow-sm border rounded-3" placeholder="Enter location" value="{{ company.location }}" />
+              </div>
+
+              <!-- Website -->
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Website</label>
+                <input type="url" name="website" class="form-control shadow-sm border rounded-3" placeholder="https://example.com" value="{{ company.website }}" />
+              </div>
+
+              <!-- Branches -->
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Branches</label>
+                <input type="text" name="branches" class="form-control shadow-sm border rounded-3" placeholder="Enter branches" value="{{ company.branches }}" />
+              </div>
+
+              <!-- Founded -->
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Founded</label>
+                <input type="number" name="founded" class="form-control shadow-sm border rounded-3" placeholder="e.g. 2005" value="{{ company.founded }}" />
+              </div>
+
+              <!-- Specialties -->
+              <div class="col-md-12">
+                <label class="form-label fw-semibold">Specialties</label>
+                <input type="text" name="specialties" class="form-control shadow-sm border rounded-3" placeholder="e.g. Software, AI, Cloud" value="{{ company.specialties }}" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Footer -->
+          <div class="modal-footer bg-light">
+            <a href="{% url 'company_profile' %}" type="button" class="btn btn-outline-secondary rounded-pill px-4" data-bs-dismiss="modal">Cancel</a>
+            <button type="submit" class="btn btn-primary rounded-pill px-4 shadow-sm">Save Changes</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+{% endblock %}
