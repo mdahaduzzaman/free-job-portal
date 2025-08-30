@@ -1,9 +1,10 @@
-from urllib import request
 from django.shortcuts import render, redirect
-from authApp.models import *
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
+from django.utils import timezone
+
+from authApp.models import *
 
 
 # authentication View start
@@ -93,8 +94,40 @@ def logout_page(request):
 
 
 # Dashboard Views
+@login_required
 def dashboard(request):
-    return render(request, "dashboard/dashboard.html")
+    context = dict()
+    if request.user.user_type == "Job_Seeker":
+        try:
+            profile = request.user.jobseeker_profile
+        except JobSeeker.DoesNotExist:
+            profile = None
+        context["profile"] = profile
+    else:
+        recruiter = JobRequriter.objects.get(user=request.user)
+
+        # Get the jobs posted by the recruiter
+        jobs_posted = JobPost.objects.filter(recruiter=recruiter).count()
+        context["jobs_posted"] = jobs_posted
+
+        # Get the applications received for the jobs posted by the recruiter
+        applications_received = JobApplication.objects.filter(
+            jobpost__recruiter=recruiter
+        ).count()
+        context["total_applications_received"] = applications_received
+
+        # Get the applications received for the jobs posted by the recruiter
+        today = timezone.now().date()
+        todays_received = JobApplication.objects.filter(
+            jobpost__recruiter=recruiter, applied_at__date=today
+        ).count()
+        context["todays_application_received"] = todays_received
+
+        # Get Job Application
+        job_applications = JobApplication.objects.filter(jobpost__recruiter=recruiter)
+        context["job_applications"] = job_applications
+
+    return render(request, "dashboard/dashboard.html", context=context)
 
 
 # Job Seeker Profile
@@ -102,16 +135,13 @@ def dashboard(request):
 def profile(request):
     user = request.user
 
-    # Get JobSeeker profile or None
-    try:
-        profile = user.jobseeker_profile
-    except JobSeeker.DoesNotExist:
-        profile = None  # Optional: create profile if needed
-        # profile = JobSeeker.objects.create(user=user)
+    recruiter = JobRequriter.objects.filter(user=user).first()
+    jobseeker = JobSeeker.objects.filter(user=user).first()
 
     context = {
         "user": user,
-        "profile": profile,
+        "recruiter": recruiter,
+        "jobseeker": jobseeker
     }
     return render(request, "dashboard/profile.html", context)
 
@@ -175,7 +205,10 @@ def job_post(request):
         deadline = request.POST.get("deadline")
         job_description = request.POST.get("job_description")
 
+        recruiter = JobRequriter.objects.get(user=request.user)
+
         JobPost.objects.create(
+            recruiter=recruiter,
             company=company,
             title=title,
             job_type=job_type,
@@ -192,7 +225,8 @@ def job_post(request):
 # job list
 @login_required
 def jobs(request):
-    jobs = JobPost.objects.all().order_by("-created_at")
+    recruiter = JobRequriter.objects.get(user=request.user)
+    jobs = JobPost.objects.filter(recruiter=recruiter).order_by("-created_at")
     context = {"jobs": jobs}
     return render(request, "dashboard/jobs.html", context)
 
@@ -232,8 +266,10 @@ def job_list(request):
     return render(request, "frontend/job-list.html")
 
 
-def job_detail(request):
-    return render(request, "frontend/job-detail.html")
+def job_detail(request, id):
+    job = JobPost.objects.get(id=id)
+    context = {"job": job}
+    return render(request, "frontend/job-detail.html", context)
 
 
 def contact(request):

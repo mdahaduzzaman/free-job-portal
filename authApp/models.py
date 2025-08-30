@@ -49,6 +49,7 @@ class JobRequriter(models.Model):
 
 # Job Post
 class JobPost(models.Model):
+    recruiter = models.ForeignKey(JobRequriter, on_delete=models.CASCADE, related_name='job_posts', null=True, blank=True)
     company = models.CharField(max_length=100)
     title = models.CharField(max_length=100)
     job_type = models.CharField(max_length=50)

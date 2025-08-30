@@ -22,7 +22,7 @@
         {% endif %}
 
         <div class="card-body">
-          <h3 class="card-title fw-bold">{{ request.user.fullname }}</h3>
+          <h3 class="card-title fw-bold">{{ user.fullname }}</h3>
           <p class="text-muted mb-1">
             <i class="fa fa-briefcase me-2 text-primary"></i>Designer
           </p>
@@ -30,15 +30,15 @@
             <i class="fa fa-home me-2 text-primary"></i>London, UK
           </p>
           <p class="text-muted mb-1">
-            <i class="fa fa-envelope me-2 text-primary"></i>{{
-            request.user.email }}
+            <i class="fa fa-envelope me-2 text-primary"></i> {{ user.email }}
           </p>
           <p class="text-muted mb-3">
-            <i class="fa fa-phone me-2 text-primary"></i>{{ request.user.phone
-            }}
+            <i class="fa fa-phone me-2 text-primary"></i>{{ user.phone }}
           </p>
           <hr />
 
+          <!-- Skills -->
+          {% if jobseeker %}
           <h5 class="fw-bold text-primary">
             <i class="fa fa-asterisk me-2"></i>Skills
           </h5>
@@ -86,7 +86,6 @@
               70%
             </div>
           </div>
-
           <h5 class="fw-bold text-primary">
             <i class="fa fa-globe me-2"></i>Languages
           </h5>
@@ -98,8 +97,18 @@
               style="width: 100%"
             ></div>
           </div>
+          {% endif %}
 
-          <p class="mb-1">Bangladesh</p>
+          <h5 class="fw-bold text-primary">
+            <i class="fa fa-globe me-2"></i>Location
+          </h5>
+          <p class="mb-1">
+            {% if jobseeker %}
+              {{ jobseeker.location }}
+            {% elif recruiter %}
+              {{ recruiter.location }}
+            {% endif %}
+          </p>
           <div class="progress mb-2">
             <div
               class="progress-bar bg-primary"
@@ -112,6 +121,7 @@
     </div>
 
     <!-- Right Column -->
+    {% if jobseeker %}
     <div class="col-md-8">
       <!-- Work Experience -->
       <div class="card shadow-sm mb-4">
@@ -199,6 +209,7 @@
         >
       </div>
     </div>
+    {% endif %}
   </div>
 </div>
 
